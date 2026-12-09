@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package student;
+
+// Student information
+message StudentRequest {
+    int32 student_id = 1;
+}
+
+message StudentResponse {
+    int32 student_id = 1;
+    string name = 2;
+    string department = 3;
+    string email = 4;
+}
+
+// Define remote service
+service StudentService {
+    rpc GetStudent(StudentRequest)
+        returns (StudentResponse);
+}
